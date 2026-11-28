@@ -10,10 +10,6 @@ on:
         options:
           - I am a responsible author or maintainer
           - I have approval from a responsible author or maintainer
-      approval_evidence:
-        description: Public approval evidence if you are submitting with permission
-        required: false
-        type: string
 
 jobs:
   palomar-preflight:
@@ -26,4 +22,4 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: >-
-        {"comparator_config_path":"comparator.json","authorization_relationship":${{ toJSON(inputs.authorization_relationship) }},"approval_evidence":${{ toJSON(inputs.approval_evidence) }}}
+        {"comparator_config_path":"comparator.json","authorization_relationship":${{ toJSON(inputs.authorization_relationship) }}}
