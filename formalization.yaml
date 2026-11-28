@@ -1,0 +1,73 @@
+version: "v0.4"
+
+project:
+  name: "A counterexample to the loopy and U-polynomial equivalence conjecture"
+  description: >-
+    Two explicit simple graphs on 378 vertices have equal ordinary U-polynomials
+    and different loopy polynomials, refuting Conjecture 8.1 of Kirillov,
+    Nenashev, Shapiro and Vaintrob (arXiv:2609.07728v2). Lean proves equality
+    of their full finite-palette Tutte coloring sums and inequality of their
+    two-color loopy evaluations modulo seven. The project also proves the
+    specialization's loopy deletion–contraction rule.
+  authors: ["Jiaren Lyu"]
+  responsible_maintainers: ["Jiaren Lyu"]
+  license: "MIT"
+
+sources:
+  - title: "A simple-graph counterexample to KNSV Conjecture 8.1"
+    type: "original-proof"
+    relationship: "other"
+    location: "README.md"
+    note: >-
+      The submission includes the first public presentation of this construction,
+      assuming the construction has not been published separately before this repository.
+  - title: "The Loopy Polynomial: from Tutte's Universal V-Function to Bizonotopal Geometry"
+    authors: ["Anatol Kirillov", "Gleb Nenashev", "Boris Shapiro", "Arkady Vaintrob"]
+    id: "https://arxiv.org/abs/2609.07728v2"
+    type: "paper"
+    location: "Definition 1.1, Proposition 5.6, Conjecture 8.1"
+    relationship: "background"
+    note: "Source of the polynomial definitions and the conjecture."
+  - title: "The Equivalence of Two Graph Polynomials and a Symmetric Function"
+    authors: ["Criel Merino", "Steven D. Noble"]
+    id: "https://arxiv.org/abs/0805.4793"
+    type: "paper"
+    relationship: "background"
+    note: "Background on the ordinary and extended invariants."
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C31", "05C60"]
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex designed the parity construction and developed the mathematical
+        argument and the independent Python and C++ checks, and developed the Lean proof.
+    - method: "agent"
+      framework: "Cursor"
+      tool_setup: "Continued work on the Lean formalization before the local restart."
+  notes: >-
+    The user selected the conjecture and supplied the starting dossier.
+    The exact numerical separation was reproduced by direct C++ enumeration and
+    separate determinant-based integer arithmetic in Python.
+
+status:
+  scope: >-
+    The formal statements use finite-palette Tutte coloring sums and a
+    two-color loopy specialization. The README gives the correspondence
+    with the original polynomial definitions and verifies the graph counts
+    and connectivity in prose.
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "KNSV.parity_counterexample"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+
+review:
+  status: "unchecked"
+  notes: >-
+    The arithmetic cross-checks are documented in the README.
+    No independent human review is recorded.
